@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      /* Page background and base rules (mobile-first) */
+      :root { --bg: #f8f9fa; }
+      html,body { height: 100%; }
+      body { background: var(--bg); overflow-x: hidden; }
+
+      /* Reuse same sidebar look as layout.html */
+      .sidebar-desktop { min-height: 100vh; background: #fff; border-right: 1px solid #e9ecef; padding-top: 1rem; }
+
+      /* Card visuals */
+      .card-clean { background: #fff; border: none; border-radius: .75rem; }
+      .card-clean:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(18,38,63,.06); }
+
+      /* Stat card specifics */
+      .stat-value { font-size: 1.5rem; font-weight: 600; }
+      .stat-label { color: #6c757d; }
+
+      /* Buttons in table actions: stack on small screens, inline on md+ */
+      @media (max-width: 767.98px) {
+        .action-btn { width: 100%; }
+      }
+
+      /* small spacing for action buttons on larger screens */
+      .action-group > .btn + .btn { margin-left: .5rem; }
+    </style>
+  </head>
+  <body>
+
+    <!-- Page wrapper -->
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+
+        <!-- Sidebar (desktop) - reused structure -->
+        <nav class="col-md-3 col-lg-2 d-none d-md-block sidebar-desktop">
+          <!-- Sidebar content -->
+          <div class="px-3">
+            <a class="d-flex align-items-center mb-3 text-decoration-none" href="#">
+              <span class="fs-4 fw-semibold">Admin</span>
+            </a>
+            <hr>
+            <ul class="nav nav-pills flex-column">
+              <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Manage Teachers</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Teacher Attendance</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+              <li class="nav-item"><a class="nav-link text-danger" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Offcanvas sidebar (mobile) - reused pattern -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileSidebarLabel">Menu</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="nav nav-pills flex-column">
+              <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Manage Teachers</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Teacher Attendance</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+              <li class="nav-item"><a class="nav-link text-danger" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Main content column -->
+        <main class="col-12 col-md-9 col-lg-10">
+
+          <!-- Top navbar (reused style) -->
+          <header class="py-2 px-3 border-bottom bg-transparent">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <!-- Mobile hamburger to toggle offcanvas -->
+                <button class="btn btn-outline-secondary d-md-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <h4 class="mb-0">Dashboard</h4>
+              </div>
+
+              <!-- User dropdown -->
+              <div class="dropdown">
+                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="https://via.placeholder.com/36" alt="user" class="rounded-circle me-2" style="width:36px;height:36px;object-fit:cover;">
+                  <strong class="d-none d-sm-inline">Admin</strong>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                  <li><a class="dropdown-item" href="#">Profile</a></li>
+                  <li><a class="dropdown-item" href="#">Settings</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+                </ul>
+              </div>
+            </div>
+          </header>
+
+          <!-- Page content -->
+          <section class="p-3 p-md-4">
+
+            <!-- Statistics Cards (responsive) -->
+            <div class="row g-3 mb-4">
+              <!-- Total Teachers -->
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card card-clean shadow-sm p-3">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="stat-label">Total Teachers</div>
+                      <div class="stat-value">128</div>
+                    </div>
+                    <div class="text-primary fs-3"><i class="bi bi-people-fill"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Present Today -->
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card card-clean shadow-sm p-3">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="stat-label">Present Today</div>
+                      <div class="stat-value text-success">94</div>
+                    </div>
+                    <div class="text-success fs-3"><i class="bi bi-check-circle-fill"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Absent Today -->
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card card-clean shadow-sm p-3">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="stat-label">Absent Today</div>
+                      <div class="stat-value text-danger">24</div>
+                    </div>
+                    <div class="text-danger fs-3"><i class="bi bi-x-circle-fill"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Justified Today -->
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card card-clean shadow-sm p-3">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="stat-label">Justified Today</div>
+                      <div class="stat-value text-warning">10</div>
+                    </div>
+                    <div class="text-warning fs-3"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teachers Overview Table -->
+            <div class="card card-clean shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Teachers Overview</h5>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th scope="col">Teacher Name</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Dummy rows -->
+                      <tr>
+                        <td>Maria Silva</td>
+                        <td>Mathematics</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                        <td class="text-end">
+                          <div class="action-group d-grid gap-2 d-md-flex justify-content-end">
+                            <button class="btn btn-sm btn-success action-btn">Mark Present</button>
+                            <button class="btn btn-sm btn-danger action-btn">Mark Absent</button>
+                            <button class="btn btn-sm btn-warning action-btn">Justified</button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>João Pereira</td>
+                        <td>History</td>
+                        <td><span class="badge bg-danger">Absent</span></td>
+                        <td class="text-end">
+                          <div class="action-group d-grid gap-2 d-md-flex justify-content-end">
+                            <button class="btn btn-sm btn-success action-btn">Mark Present</button>
+                            <button class="btn btn-sm btn-danger action-btn">Mark Absent</button>
+                            <button class="btn btn-sm btn-warning action-btn">Justified</button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Ana Costa</td>
+                        <td>Science</td>
+                        <td><span class="badge bg-warning text-dark">Justified</span></td>
+                        <td class="text-end">
+                          <div class="action-group d-grid gap-2 d-md-flex justify-content-end">
+                            <button class="btn btn-sm btn-success action-btn">Mark Present</button>
+                            <button class="btn btn-sm btn-danger action-btn">Mark Absent</button>
+                            <button class="btn btn-sm btn-warning action-btn">Justified</button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Pedro Gomes</td>
+                        <td>Physical Education</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                        <td class="text-end">
+                          <div class="action-group d-grid gap-2 d-md-flex justify-content-end">
+                            <button class="btn btn-sm btn-success action-btn">Mark Present</button>
+                            <button class="btn btn-sm btn-danger action-btn">Mark Absent</button>
+                            <button class="btn btn-sm btn-warning action-btn">Justified</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
